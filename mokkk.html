@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Scientific Calculator</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .calc-container {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 400px;
+        }
+
+        #screen {
+            width: 100%;
+            height: 70px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #2dd4bf;
+            text-align: right;
+            font-size: 1.8rem;
+            padding: 10px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); /* 5 columns for more buttons */
+            gap: 8px;
+        }
+
+        button {
+            height: 45px;
+            border: none;
+            border-radius: 8px;
+            background: #334155;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        button:hover { background: #475569; }
+        button:active { transform: translateY(2px); }
+
+        /* Color Groups */
+        .sci { background: #6366f1; } /* Blue/Purple for Math functions */
+        .op { background: #f59e0b; }  /* Orange for basic math */
+        .clear { background: #ef4444; } /* Red for clear */
+        .equal { background: #10b981; grid-column: span 2; } /* Green for result */
+        .num { background: #1e293b; border: 1px solid #334155; }
+    </style>
+</head>
+<body>
+
+<div class="calc-container">
+    <input type="text" id="screen" placeholder="0" readonly>
+    
+    <div class="btn-grid">
+        <button class="sci" onclick="sci('sin')">sin</button>
+        <button class="sci" onclick="sci('cos')">cos</button>
+        <button class="sci" onclick="sci('tan')">tan</button>
+        <button class="sci" onclick="add('Math.PI')">π</button>
+        <button class="clear" onclick="clean()">AC</button>
+
+        <button class="sci" onclick="sci('log')">log</button>
+        <button class="sci" onclick="sci('ln')">ln</button>
+        <button class="sci" onclick="sci('sqrt')">√</button>
+        <button class="sci" onclick="add('**')">xʸ</button>
+        <button class="op" onclick="back()">DEL</button>
+
+        <button class="sci" onclick="add('(')">(</button>
+        <button class="sci" onclick="add(')')">)</button>
+        <button class="sci" onclick="sci('fact')">n!</button>
+        <button class="sci" onclick="sci('abs')">|x|</button>
+        <button class="op" onclick="add('/')">÷</button>
+
+        <button class="num" onclick="add('7')">7</button>
+        <button class="num" onclick="add('8')">8</button>
+        <button class="num" onclick="add('9')">9</button>
+        <button class="sci" onclick="add('Math.E')">e</button>
+        <button class="op" onclick="add('*')">×</button>
+
+        <button class="num" onclick="add('4')">4</button>
+        <button class="num" onclick="add('5')">5</button>
+        <button class="num" onclick="add('6')">6</button>
+        <button class="sci" onclick="sci('pow')">x²</button>
+        <button class="op" onclick="add('-')">-</button>
+
+        <button class="num" onclick="add('1')">1</button>
+        <button class="num" onclick="add('2')">2</button>
+        <button class="num" onclick="add('3')">3</button>
+        <button class="num" onclick="add('.')">.</button>
+        <button class="op" onclick="add('+')">+</button>
+
+        <button class="num" onclick="add('0')">0</button>
+        <button class="num" onclick="add('00')">00</button>
+        <button class="equal" onclick="solve()">=</button>
+    </div>
+</div>
+
+<script>
+    const screen = document.getElementById('screen');
+
+    function add(v) { screen.value += v; }
+    function clean() { screen.value = ''; }
+    function back() { screen.value = screen.value.slice(0, -1); }
+
+    function solve() {
+        try {
+            // Evaluates the string on the screen
+            screen.value = eval(screen.value);
+        } catch {
+            screen.value = 'Error';
+        }
+    }
+
+    function sci(type) {
+        try {
+            let x = eval(screen.value) || 0;
+            switch(type) {
+                case 'sin': screen.value = Math.sin(x * Math.PI / 180).toFixed(4); break;
+                case 'cos': screen.value = Math.cos(x * Math.PI / 180).toFixed(4); break;
+                case 'tan': screen.value = Math.tan(x * Math.PI / 180).toFixed(4); break;
+                case 'sqrt': screen.value = Math.sqrt(x); break;
+                case 'pow': screen.value = Math.pow(x, 2); break;
+                case 'log': screen.value = Math.log10(x).toFixed(4); break;
+                case 'ln':  screen.value = Math.log(x).toFixed(4); break;
+                case 'abs': screen.value = Math.abs(x); break;
+                case 'fact': 
+                    let res = 1;
+                    for(let i=2; i<=x; i++) res *= i;
+                    screen.value = res;
+                    break;
+            }
+        } catch {
+            screen.value = 'Error';
+        }
+    }
+</script>
+
+</body>
+</html>
